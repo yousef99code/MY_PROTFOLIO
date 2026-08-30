@@ -1,495 +1,209 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousef Madian | Portfolio</title>
-    <!-- Tailwind CSS for styling -->
+    <title>Yousef Khaled | Data Scientist Portfolio</title>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter for general text, Fira Code for a techy feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- AOS CSS for scroll animations -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- FontAwesome for icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    },
                     colors: {
-                        primary: '#3b82f6', // Blue-500
-                        secondary: '#1e40af', // Blue-800
-                        darkBg: '#0f172a', // Slate-900
-                        darkCard: '#1e293b', // Slate-800
-                        neon: '#38bdf8', // Sky-400 for glowing effects
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
+                        brand: {
+                            dark: '#0B0F19',
+                            card: '#111827',
+                            border: '#1F2937',
+                            emerald: '#10B981',
+                            cyan: '#06B6D4',
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6'
                         }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        code: ['Fira Code', 'monospace']
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Custom CSS for extra effects not easily done with just Tailwind utilities */
-        body {
-            background-color: #0f172a;
-            color: #f8fafc;
-            overflow-x: hidden;
+        body { font-family: 'Cairo', sans-serif; background-color: #0B0F19; color: #E5E7EB; }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        
-        /* Neon text effect */
-        .neon-text {
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(56, 189, 248, 0.5);
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.2);
         }
-
-        /* Gradient text */
         .gradient-text {
-            background: linear-gradient(to right, #38bdf8, #818cf8);
+            background: linear-gradient(135deg, #10B981 0%, #06B6D4 50%, #3B82F6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-fill-color: transparent;
-        }
-
-        /* Animated background mesh */
-        .bg-mesh {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            background: 
-                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.4) 0px, transparent 50%),
-                radial-gradient(at 100% 0%, rgba(15, 23, 42, 1) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.3) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(15, 23, 42, 1) 0px, transparent 50%);
-        }
-
-        /* Glassmorphism cards */
-        .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.2);
-            border-color: rgba(56, 189, 248, 0.3);
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #60a5fa;
-        }
-
-        /* Skill tag styling */
-        .skill-tag {
-            position: relative;
-            overflow: hidden;
-        }
-        .skill-tag::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s ease;
-        }
-        .skill-tag:hover::before {
-            left: 100%;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-neon selection:text-darkBg">
+<body class="antialiased selection:bg-brand-emerald selection:text-black">
 
-    <div class="bg-mesh"></div>
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-code tracking-tight gradient-text">
+                &lt;YousefMadin /&gt;
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 space-x-reverse font-semibold text-sm">
+                <a href="#about" class="hover:text-brand-emerald transition-colors">عني</a>
+                <a href="#skills" class="hover:text-brand-emerald transition-colors">المهارات</a>
+                <a href="#projects" class="hover:text-brand-emerald transition-colors">المشاريع</a>
+                <a href="#education" class="hover:text-brand-emerald transition-colors">التعليم</a>
+                <a href="#certifications" class="hover:text-brand-emerald transition-colors">الشهادات</a>
+                <a href="#contact" class="hover:text-brand-emerald transition-colors">التواصل</a>
+            </nav>
 
-    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <div class="flex-shrink-0">
-                    <a href="#" class="font-mono text-2xl font-bold tracking-tighter hover:text-neon transition-colors">
-                        <span class="text-neon">&lt;</span>Yousef<span class="text-neon">/&gt;</span>
-                    </a>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#home" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                        <a href="#about" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
-                        <a href="#skills" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Skills</a>
-                        <a href="#projects" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Projects</a>
-                        <a href="#education" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Education</a>
-                        <a href="#certifications" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Certifications</a>
-                        <a href="#contact" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
-                    </div>
-                </div>
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-2xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass-card absolute w-full left-0 border-t-0 rounded-b-lg shadow-xl">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Home</a>
-                <a href="#about" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">About</a>
-                <a href="#skills" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Skills</a>
-                <a href="#projects" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Projects</a>
-                <a href="#education" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Education</a>
-                <a href="#certifications" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Certifications</a>
-                <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
-        <!-- Decorative glowing orbs -->
-        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[100px] animate-pulse-slow"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
-                
-                <!-- Text Content -->
-                <div class="flex-1 text-center md:text-left" data-aos="fade-right" data-aos-duration="1000">
-                    <p class="font-mono text-neon mb-4 text-lg tracking-wider">Hello, World! I am</p>
-                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                        Yousef Khaled<br>
-                        <span class="gradient-text">Abdulraouf Madin</span>
-                    </h1>
-                    
-                    <!-- Typed.js element -->
-                    <div class="text-xl md:text-2xl text-gray-400 mb-14 md:mb-16 font-mono h-8">
-                        > I am a <span id="typed-text" class="text-white"></span>
-                    </div>
-
-                    <p class="text-gray-400 mt-8 mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed text-lg">
-                        Passionate about Data Science, machine learning, and building interactive solutions. Seeking challenging environments to create impactful results.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-                        <a href="#contact" class="px-8 py-3 bg-neon text-darkBg font-semibold rounded-full hover:bg-white transition-colors duration-300 w-full sm:w-auto text-center transform hover:scale-105 shadow-[0_0_15px_rgba(56,189,248,0.5)]">
-                            Get In Touch
-                        </a>
-                        <a href="#projects" class="px-8 py-3 border border-gray-500 text-white font-semibold rounded-full hover:border-neon hover:text-neon transition-all duration-300 w-full sm:w-auto text-center">
-                            View Projects
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Abstract Visual/Avatar -->
-                <div class="flex-1 flex justify-center relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                    <div class="relative w-64 h-64 md:w-96 md:h-96 animate-float">
-                        <!-- Abstract shapes representing data/code -->
-                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="absolute w-full h-full text-primary/30 rotate-45">
-                            <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,95.3,-2.9C93.8,12.2,84.7,26.9,74.3,39.6C63.9,52.3,52.2,63.1,38.6,70.7C25,78.3,9.5,82.8,-5.5,84.9C-20.5,87,-36.1,86.7,-49.8,79.5C-63.5,72.3,-75.3,58.2,-83.4,42.4C-91.5,26.6,-95.9,9.1,-93.6,-7.4C-91.3,-23.9,-82.3,-39.4,-70.7,-51.7C-59.1,-64,-44.9,-73.1,-30.7,-79.9C-16.5,-86.7,-2.3,-91.2,12.3,-89.9C26.9,-88.6,41.5,-81.5,44.7,-76.4Z" transform="translate(100 100)" />
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-2 border-neon/50 flex items-center justify-center bg-darkCard overflow-hidden relative group">
-                                <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-neon/20 group-hover:opacity-100 opacity-50 transition-opacity duration-500"></div>
-                                <i class="fas fa-user-astronaut text-7xl md:text-9xl text-gray-300 group-hover:text-neon transition-colors duration-500 z-10"></i>
-                            </div>
-                        </div>
-                        
-                        <!-- Floating tech icons -->
-                        <div class="absolute top-10 right-10 bg-darkCard p-3 rounded-xl border border-gray-700 shadow-lg animate-bounce" style="animation-duration: 3s;">
-                            <i class="fab fa-python text-3xl text-yellow-400"></i>
-                        </div>
-                        <div class="absolute bottom-10 left-10 bg-darkCard p-3 rounded-xl border border-gray-700 shadow-lg animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
-                            <i class="fas fa-database text-3xl text-blue-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        
-        <!-- Scroll down indicator -->
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <a href="#about" class="text-gray-400 hover:text-neon transition-colors">
-                <i class="fas fa-chevron-down text-2xl"></i>
+            <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-emerald to-brand-cyan text-slate-950 font-bold hover:shadow-lg hover:shadow-brand-emerald/25 transition-all text-sm">
+                تواصل معي
             </a>
         </div>
-    </section>
+    </header>
 
-    <section id="about" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold inline-block relative pb-2">
-                    <span class="text-neon font-mono text-xl mr-2">01.</span> About Me
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
-                </h2>
+    <!-- Hero / About Section -->
+    <section id="about" class="min-h-screen pt-32 pb-20 flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-emerald/10 via-transparent to-transparent"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <span class="px-4 py-1.5 rounded-full border border-brand-emerald/30 bg-brand-emerald/10 text-brand-emerald text-sm font-semibold inline-block mb-6">
+                مرحباً بك في معرض أعمالي
+            </span>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                يوسف خالد عبد الرؤوف مدين
+            </h1>
+
+            <!-- Main Dynamic Job Title -->
+            <div class="text-2xl md:text-4xl font-bold font-code text-brand-cyan mb-12">
+                <span id="typing-text"></span><span class="animate-pulse">|</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group" data-aos="fade-right">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all duration-500"></div>
-                    <h3 class="text-2xl font-bold mb-4 flex items-center text-white">
-                        <i class="fas fa-bullseye text-neon mr-3"></i> Career Objective
-                    </h3>
-                    <p class="text-gray-300 leading-relaxed text-lg">
-                        I am seeking a competitive and challenging environment where I can serve your organization and establish a career for myself. My goal is to use my experience and education to help the company meet and surpass its goals, while continuously growing my technical expertise in Data Science, Data Analysis, and Machine Learning.
-                    </p>
-                </div>
+            <!-- Professional Summary with spacious margins -->
+            <div class="glass-card p-8 md:p-10 rounded-2xl max-w-4xl mx-auto text-gray-300 leading-relaxed text-lg md:text-xl text-justify border border-gray-800 mb-10">
+                مباشر وراغب في تحقيق نتائج ملموسة كـ <strong class="text-brand-emerald">Data Scientist</strong> و <strong class="text-brand-cyan">Data Analyst</strong> وممارس لـ <strong class="text-brand-blue">Machine Learning</strong>، ممتلك لخلفية قوية في الرياضات البحتة وعلوم الحاسوب. متمرس في تنفيذ دورات تحليل البيانات الكاملة (End-to-End Data Pipelines)، النمذجة التنبؤية (Predictive Modeling)، تحليل البيانات الاستكشافي (EDA)، والتمثيل البياني التفاعلي باستخدام Python و Power BI و Excel مع الالتزام التام بقواعد النظافة البرمجية (Clean Code).
+            </div>
 
-                <!-- Profile Quick Facts -->
-                <div class="space-y-6" data-aos="fade-left">
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700">
-                        <div class="w-12 h-12 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-xl">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-mono text-gray-400">Education</h4>
-                            <p class="text-white font-bold">B.Sc. Pure Math & Computer Science</p>
-                            <p class="text-xs text-gray-400">Menoufia University</p>
-                        </div>
-                    </div>
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700">
-                        <div class="w-12 h-12 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-xl">
-                            <i class="fas fa-award"></i>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-mono text-gray-400">Specialization</h4>
-                            <p class="text-white font-bold">Data Science & Machine Learning</p>
-                            <p class="text-xs text-gray-400">Certified by Route Academy & NTI</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#projects" class="px-8 py-3.5 rounded-xl bg-brand-emerald text-slate-950 font-bold hover:bg-emerald-400 transition-all shadow-lg shadow-brand-emerald/20">
+                    استعرض المشاريع
+                </a>
+                <a href="#contact" class="px-8 py-3.5 rounded-xl glass-card text-white font-bold hover:border-brand-cyan transition-all">
+                    بيانات التواصل
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 bg-darkCard/40 border-y border-white/10 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-bold inline-block relative pb-3">
-                    <span class="text-neon font-mono text-2xl mr-2">02.</span> Tech Arsenal & Skills
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
+    <!-- Technical Skills Section (Spacious Grid Layout) -->
+    <section id="skills" class="py-24 border-t border-gray-800/50 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    01. المهارات التقنية <span class="text-brand-emerald font-code">(Technical Skills)</span>
                 </h2>
-                <p class="text-gray-300 mt-4 text-lg max-w-2xl mx-auto">Comprehensive suite of programming languages, data science frameworks, and analytical tools.</p>
+                <p class="text-gray-400 text-lg">الأدوات والتقنيات التي أستخدمها لبناء نماذج البيانات والذكاء الاصطناعي</p>
             </div>
 
-            <!-- Spacious Responsive Skill Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Spacious Skill Category Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
-                <!-- Skill Card 1 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-14 h-14 rounded-2xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-yellow-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fab fa-python text-yellow-400 group-hover:text-darkBg"></i>
+                <!-- Category 1: Data Science & ML -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="flex items-center space-x-4 space-x-reverse mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald text-2xl">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Data Science & Machine Learning</h3>
+                            <span class="text-sm text-gray-400 font-code">علم البيانات وتعلم الآلة</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Programming</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Python Basics</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 2 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="150">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-400/10 border border-blue-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-blue-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-cubes text-blue-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Architecture</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">OOP (Object-Oriented)</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 3 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-14 h-14 rounded-2xl bg-purple-400/10 border border-purple-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-purple-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-sitemap text-purple-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Core CS</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Data Structures</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Supervised Learning</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Linear Regression</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">KNN & SVM</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Decision Trees & Random Forest</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Statistical Analysis</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Class Imbalance Treatment</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Feature Scaling & Engineering</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Pipeline Development</span>
                     </div>
                 </div>
 
-                <!-- Skill Card 4 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="250">
-                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-purple-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-robot text-purple-400 group-hover:text-darkBg"></i>
+                <!-- Category 2: Programming & Core CS -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="flex items-center space-x-4 space-x-reverse mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan text-2xl">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Programming & Core CS</h3>
+                            <span class="text-sm text-gray-400 font-code">البرمجة وأساسيات الحاسوب</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">AI & ML</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Machine Learning</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 5 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-14 h-14 rounded-2xl bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-sky-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-search-chart text-sky-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Data Analysis</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">EDA (Exploratory Data)</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Python</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Object-Oriented Programming (OOP)</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Data Structures</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Algorithms</span>
                     </div>
                 </div>
 
-                <!-- Skill Card 6 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="350">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-400/10 border border-indigo-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-sliders-h text-indigo-400 group-hover:text-darkBg"></i>
+                <!-- Category 3: Data Analysis & Visualization -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="flex items-center space-x-4 space-x-reverse mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center text-brand-blue text-2xl">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Data Analysis & Visualization</h3>
+                            <span class="text-sm text-gray-400 font-code">تحليل وتمثيل البيانات</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Data Science</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Data Preprocessing</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 7 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="400">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-blue-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-square-root-variable text-blue-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Python Library</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">NumPy Library</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 8 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="450">
-                    <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-cyan-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-table text-cyan-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Data Science</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Pandas Library</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Pandas</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">NumPy</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Matplotlib</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Seaborn</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Exploratory Data Analysis (EDA)</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Data Preprocessing</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Data Aggregation</span>
                     </div>
                 </div>
 
-                <!-- Skill Card 9 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="500">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-amber-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-chart-line text-amber-400 group-hover:text-darkBg"></i>
+                <!-- Category 4: Business Intelligence & Tools -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+                    <div class="flex items-center space-x-4 space-x-reverse mb-6">
+                        <div class="w-14 h-14 rounded-xl bg-brand-purple/10 border border-brand-purple/30 flex items-center justify-center text-brand-purple text-2xl">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Business Intelligence & Tools</h3>
+                            <span class="text-sm text-gray-400 font-code">أدوات ذكاء الأعمال والتطوير</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Visualization</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Matplotlib Library</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 10 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="550">
-                    <div class="w-14 h-14 rounded-2xl bg-teal-400/10 border border-teal-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-teal-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-water text-teal-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Visualization</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Seaborn Library</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 11 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="600">
-                    <div class="w-14 h-14 rounded-2xl bg-neon/10 border border-neon/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-neon group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-chart-bar text-neon group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Analytics</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Data Visualization</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 12 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="650">
-                    <div class="w-14 h-14 rounded-2xl bg-pink-400/10 border border-pink-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-pink-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-calculator text-pink-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Mathematics</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Statistics</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 13 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="700">
-                    <div class="w-14 h-14 rounded-2xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-yellow-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-chart-pie text-yellow-500 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Business Intelligence</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Power BI</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 14 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="750">
-                    <div class="w-14 h-14 rounded-2xl bg-green-500/10 border border-green-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-green-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-file-excel text-green-500 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Spreadsheets</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Excel</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 15 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="800">
-                    <div class="w-14 h-14 rounded-2xl bg-green-400/10 border border-green-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-green-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-table text-green-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Cloud Data</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Google Sheets</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 16 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="850">
-                    <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-sky-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-tachometer-alt text-sky-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Reporting</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Interactive Dashboard</h3>
-                    </div>
-                </div>
-
-                <!-- Skill Card 17 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="900">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-paint-brush text-indigo-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Design & Visuals</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Canva</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Power BI</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Microsoft Excel (Advanced & Statistics)</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Google Sheets</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Git & GitHub</span>
+                        <span class="px-4 py-2 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-200 font-medium">Canva</span>
                     </div>
                 </div>
 
@@ -497,304 +211,285 @@
         </div>
     </section>
 
-    <!-- NEW Projects Section -->
-    <section id="projects" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold inline-block relative pb-2">
-                    <span class="text-neon font-mono text-xl mr-2">03.</span> Technical Projects
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
+    <!-- Technical Projects Section -->
+    <section id="projects" class="py-24 border-t border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    02. المشاريع التطبيقية <span class="text-brand-cyan font-code">(Technical Projects)</span>
                 </h2>
-                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Showcasing my practical application of skills.</p>
+                <p class="text-gray-400 text-lg">استعراض لأبرز المشاريع والحلول التي قمت بإنشائها</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
                 <!-- Project 1 -->
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="p-6 flex-grow border-b border-gray-700 relative">
-                        <div class="absolute top-4 right-4 opacity-10 group-hover:opacity-30 transition-opacity">
-                            <i class="fab fa-python text-6xl text-white"></i>
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full bg-red-500/10 text-red-400 border border-red-500/30">
+                                Healthcare ML
+                            </span>
+                            <a href="https://github.com/yousef99code" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neon transition-colors">Python OOP Project & Concepts</h3>
-                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                            Comprehensive Python Object-Oriented Programming (OOP) Portfolio & Interactive Guide. Covers core OOP paradigms: Classes & Objects, Constructor (init), Instance vs Class Attributes/Methods, Encapsulation, Inheritance, Polymorphism, Abstraction, and Magic Methods with hands-on projects and exercises.
-                        </p>
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Stroke Risk Assessment ML & Preprocessing Pipeline
+                        </h3>
+                        <ul class="text-gray-300 text-sm space-y-3 mb-6 list-disc list-inside leading-relaxed">
+                            <li>بناء أنابيب معالجة مسبقة للبيانات الطبية والتنبؤ بدقة بالمخاطر الصحية للسكتات الدماغية.</li>
+                            <li>معالجة التباين الحاد في البيانات (Class Imbalance) باستخدام تقنيات Resampling متقدمة مع Feature Scaling و Categorical Encoding.</li>
+                            <li>تقييم وضبط نماذج تصنيف متعددة (Model Tuning) لرفع دقة التنبؤ والاستدعاء المبكر لخطر المرض.</li>
+                        </ul>
                     </div>
-                    <div class="p-4 bg-darkBg/50 flex flex-wrap gap-2">
-                        <span class="text-xs font-mono text-neon bg-neon/10 px-2 py-1 rounded">Python</span>
-                        <span class="text-xs font-mono text-neon bg-neon/10 px-2 py-1 rounded">OOP</span>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800">
+                        <span class="text-xs font-code text-brand-emerald">Python</span> •
+                        <span class="text-xs font-code text-brand-cyan">Scikit-Learn</span> •
+                        <span class="text-xs font-code text-brand-blue">Resampling</span> •
+                        <span class="text-xs font-code text-brand-purple">ML Pipelines</span>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="p-6 flex-grow border-b border-gray-700 relative">
-                        <div class="absolute top-4 right-4 opacity-10 group-hover:opacity-30 transition-opacity">
-                            <i class="fas fa-chart-bar text-6xl text-white"></i>
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30">
+                                Data Analytics
+                            </span>
+                            <a href="https://github.com/yousef99code" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
                         </div>
-                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-neon transition-colors">Data Visualization Project</h3>
-                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">
-                            Data Aggregation & Visualization using Pandas, Matplotlib, and Seaborn. An end-to-end Python notebook demonstrating Exploratory Data Analysis (EDA) on a retail orders dataset (20,000 records). Covers advanced Pandas aggregation techniques (groupby, crosstab, pivot_table), DataFrames merging/concatenation, and complete data visualization.
-                        </p>
-                    </div>
-                    <div class="p-4 bg-darkBg/50 flex flex-wrap gap-2">
-                        <span class="text-xs font-mono text-neon bg-neon/10 px-2 py-1 rounded">Pandas</span>
-                        <span class="text-xs font-mono text-neon bg-neon/10 px-2 py-1 rounded">Matplotlib</span>
-                        <span class="text-xs font-mono text-neon bg-neon/10 px-2 py-1 rounded">Seaborn</span>
-    <!-- Education Section -->
-    <section id="education" class="py-20 relative bg-darkCard/30 border-y border-white/5">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold inline-block relative pb-2">
-                    <span class="text-neon font-mono text-xl mr-2">04.</span> Education
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
-                </h2>
-            </div>
-
-            <!-- Education Card -->
-            <div class="relative border-l-2 border-gray-700 pl-8 ml-4 md:ml-0" data-aos="fade-up">
-                <!-- Timeline dot -->
-                <div class="absolute w-6 h-6 bg-darkBg border-4 border-neon rounded-full -left-[13px] top-2 z-10 shadow-[0_0_10px_rgba(56,189,248,0.8)]"></div>
-                
-                <div class="glass-card p-8 rounded-2xl relative">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
-                        <h3 class="text-2xl font-bold text-white group-hover:text-neon transition-colors">
-                            Menoufia University
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Data Visualization & Exploratory Data Analysis (EDA) Project
                         </h3>
-                        <span class="inline-block mt-2 sm:mt-0 bg-primary/20 text-neon px-3 py-1 rounded-full text-sm font-mono border border-primary/30">
-                            Academic Degree
-                        </span>
+                        <ul class="text-gray-300 text-sm space-y-3 mb-6 list-disc list-inside leading-relaxed">
+                            <li>تحليل استكشافي شامل لقاعدة بيانات مبيعات تجزئة تتجاوز 20,000 سجل للتعرف على اتجاهات السوق ومحركات الأداء.</li>
+                            <li>تنظيف ودمج البيانات باستخدام تقنيات Pandas المتقدمة مثل <code class="font-code text-brand-cyan">groupby</code> و <code class="font-code text-brand-cyan">crosstab</code> و <code class="font-code text-brand-cyan">pivot_table</code>.</li>
+                            <li>تصميم لوحات ورسومات بيانية تفاعلية ممتازة بواسطة Matplotlib و Seaborn لنقل النتائج بوضوح.</li>
+                        </ul>
                     </div>
-                    
-                    <h4 class="text-xl text-gray-300 mb-4 flex items-center">
-                        <i class="fas fa-university mr-2 text-gray-500"></i>
-                        Faculty of Science
-                    </h4>
-                    
-                    <div class="bg-darkBg/50 p-4 rounded-lg border border-gray-700">
-                        <p class="text-lg font-medium text-white flex items-start">
-                            <i class="fas fa-code-branch mt-1 mr-3 text-primary"></i>
-                            <span>Department of Pure Mathematics and Computer Science</span>
-                        </p>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800">
+                        <span class="text-xs font-code text-brand-emerald">Pandas</span> •
+                        <span class="text-xs font-code text-brand-cyan">Matplotlib</span> •
+                        <span class="text-xs font-code text-brand-blue">Seaborn</span> •
+                        <span class="text-xs font-code text-brand-purple">EDA</span>
                     </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-emerald/10 text-brand-emerald border border-brand-emerald/30">
+                                Software Engineering
+                            </span>
+                            <a href="https://github.com/yousef99code" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Python OOP Interactive Guide & Portfolio
+                        </h3>
+                        <ul class="text-gray-300 text-sm space-y-3 mb-6 list-disc list-inside leading-relaxed">
+                            <li>بناء دليل تفاعلي وشامل يغطي كافة مفاهيم البرمجة الشيئية في بايثون (Encapsulation, Inheritance, Polymorphism, Abstraction).</li>
+                            <li>تطبيق تمارين لكتابة الكود النظيف باستغلال الـ Classes والـ Magic Methods والـ Constructors لبناء البرمجيات المنظمة.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800">
+                        <span class="text-xs font-code text-brand-emerald">Python OOP</span> •
+                        <span class="text-xs font-code text-brand-cyan">Magic Methods</span> •
+                        <span class="text-xs font-code text-brand-blue">Clean Code</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full bg-brand-purple/10 text-brand-purple border border-brand-purple/30">
+                                Algorithms
+                            </span>
+                            <a href="https://github.com/yousef99code" target="_blank" class="text-gray-400 hover:text-white text-xl">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Python Fundamentals & Algorithms Collection
+                        </h3>
+                        <ul class="text-gray-300 text-sm space-y-3 mb-6 list-disc list-inside leading-relaxed">
+                            <li>تطوير مجموعة متكاملة من الحلول الخوارزمية والتطبيقات العملية الهيكلية في بايثون.</li>
+                            <li>تغطية معالجة النصوص، القوائم، القواميس، والعمليات الرياضية المعقدة بأسلوب برمجي محسّن.</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-gray-800">
+                        <span class="text-xs font-code text-brand-emerald">Algorithms</span> •
+                        <span class="text-xs font-code text-brand-cyan">Data Structures</span> •
+                        <span class="text-xs font-code text-brand-blue">Logic</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 border-t border-gray-800/50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    03. المؤهل الأكاديمي <span class="text-brand-blue font-code">(Education)</span>
+                </h2>
+            </div>
+
+            <div class="glass-card p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between border-r-4 border-r-brand-blue">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-2">كلية العلوم - جامعة المنوفية</h3>
+                    <p class="text-brand-cyan font-semibold text-lg">قسم الرياضيات البحتة وعلوم الحاسوب</p>
+                    <p class="text-gray-400 text-sm mt-1">Faculty of Science, Menoufia University - Department of Pure Mathematics and Computer Science</p>
+                </div>
+                <div class="mt-4 md:mt-0 text-brand-blue text-4xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Dedicated Certifications Section -->
-    <section id="certifications" class="py-20 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold inline-block relative pb-2">
-                    <span class="text-neon font-mono text-xl mr-2">05.</span> Certifications & Training
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
+    <!-- Certifications & Training Section -->
+    <section id="certifications" class="py-20 border-t border-gray-800/50">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    04. الشهادات والتدريب <span class="text-brand-purple font-code">(Certifications)</span>
                 </h2>
-                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Professional certifications and specialized practical coursework.</p>
             </div>
 
-            <div class="max-w-4xl mx-auto" data-aos="fade-up">
-                <div class="glass-card p-8 md:p-10 rounded-2xl border border-purple-500/30 hover:border-purple-500/60 transition-all duration-300 shadow-xl relative overflow-hidden group">
-                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl group-hover:bg-purple-500/20 transition-all duration-500"></div>
-                    
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                        <div>
-                            <div class="flex items-center gap-3 mb-2">
-                                <i class="fas fa-certificate text-purple-400 text-3xl"></i>
-                                <h3 class="text-2xl md:text-3xl font-bold text-white group-hover:text-neon transition-colors">
-                                    AI & Machine Learning
-                                </h3>
-                            </div>
-                            <p class="text-gray-400 text-base">Comprehensive Industry Specialization Training Program</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-purple-500/20 text-purple-300 px-4 py-1.5 rounded-full text-sm font-mono border border-purple-500/40 flex items-center gap-1.5">
-                                <i class="fas fa-award text-xs"></i> Route Academy
-                            </span>
-                            <span class="bg-blue-500/20 text-blue-300 px-4 py-1.5 rounded-full text-sm font-mono border border-blue-500/40 flex items-center gap-1.5">
-                                <i class="fas fa-building-columns text-xs"></i> NTI
-                            </span>
-                        </div>
+            <div class="glass-card p-8 rounded-2xl border-r-4 border-r-brand-purple">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white">AI & Machine Learning Specialization</h3>
+                        <p class="text-brand-purple font-semibold text-lg">المعهد القومي للاتصالات (NTI) & Route Academy</p>
                     </div>
-
-                    <p class="text-gray-300 text-lg leading-relaxed mb-8">
-                        An intensive, end-to-end program covering fundamental to state-of-the-art topics in Artificial Intelligence, Machine Learning, Data Science, and Computer Vision.
-                    </p>
-
-                    <div class="bg-darkBg/80 p-6 rounded-xl border border-gray-700/80">
-                        <h4 class="text-base font-mono text-neon mb-4 flex items-center gap-2">
-                            <i class="fas fa-layer-group"></i> Key Modules & Topics Covered:
-                        </h4>
-                        <div class="flex flex-wrap gap-2.5">
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Python & OOP</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">NumPy & Pandas</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Data Visualization</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Data Preprocessing</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Machine Learning</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Linear Regression</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">KNN & PCA</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">SVM</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">ANN</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">RNN & LSTM</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">MediaPipe</span>
-                            <span class="bg-darkCard text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700 text-sm font-mono hover:border-neon/50 hover:text-white transition-all">Deep Learning</span>
-                        </div>
-                    </div>
+                    <span class="px-4 py-1.5 rounded-full bg-brand-purple/10 border border-brand-purple/30 text-brand-purple text-sm font-bold mt-2 md:mt-0">
+                        مكثف ومتقدم
+                    </span>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Standalone Contact Section at the Bottom -->
-    <section id="contact" class="py-24 bg-black/80 relative border-t border-white/10 mt-24">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div data-aos="fade-up">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    <span class="text-neon font-mono text-xl mr-2">06.</span> What's Next?
-                </h2>
-                <h3 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">Get In Touch</h3>
-                
-                <p class="text-gray-400 mb-14 max-w-2xl mx-auto text-lg leading-relaxed">
-                    I'm currently looking for new opportunities in Data Science, Data Analysis, and Machine Learning. Feel free to reach out via any of the channels below!
+                <p class="text-gray-300 leading-relaxed mb-4">
+                    إتمام برنامج تدريبي مكثف يغطي برمجة بايثون، الهيكلة الشيئية، معالجة البيانات، بالإضافة للنماذج المتقدمة:
                 </p>
 
-                <!-- Independent Large Cards for Contact Options -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                    <!-- Phone -->
-                    <a href="tel:01140214678" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center hover:scale-105 transition-all duration-300 border border-gray-700 shadow-xl group">
-                        <div class="w-16 h-16 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center mb-5 group-hover:bg-neon transition-colors duration-300">
-                            <i class="fas fa-phone text-2xl text-neon group-hover:text-darkBg transition-colors duration-300"></i>
-                        </div>
-                        <span class="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">Phone Number</span>
-                        <span class="font-mono text-white text-xl font-bold">01140214678</span>
-                    </a>
-
-                    <!-- Gmail -->
-                    <a href="mailto:yousefmadin05@gmail.com" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center hover:scale-105 transition-all duration-300 border border-gray-700 shadow-xl group">
-                        <div class="w-16 h-16 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center mb-5 group-hover:bg-neon transition-colors duration-300">
-                            <i class="fas fa-envelope text-2xl text-neon group-hover:text-darkBg transition-colors duration-300"></i>
-                        </div>
-                        <span class="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">Gmail</span>
-                        <span class="font-mono text-white text-base font-bold break-all">yousefmadin05@gmail.com</span>
-                    </a>
-                    
-                    <!-- GitHub -->
-                    <a href="https://github.com/yousef99code" target="_blank" rel="noopener noreferrer" class="glass-card p-8 rounded-2xl flex flex-col items-center justify-center hover:scale-105 transition-all duration-300 border border-gray-700 shadow-xl group">
-                        <div class="w-16 h-16 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center mb-5 group-hover:bg-neon transition-colors duration-300">
-                            <i class="fab fa-github text-2xl text-neon group-hover:text-darkBg transition-colors duration-300"></i>
-                        </div>
-                        <span class="text-xs font-mono text-gray-400 uppercase tracking-widest mb-2">GitHub</span>
-                        <span class="font-mono text-white text-xl font-bold">yousef99code</span>
-                    </a>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">Linear Regression</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">KNN</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">SVM</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">PCA</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">ANN</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">RNN</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">LSTM</span>
+                    <span class="px-3 py-1 rounded bg-gray-800 text-gray-300 text-xs font-code">MediaPipe</span>
                 </div>
             </div>
         </div>
-        
-        <footer class="mt-16 border-t border-white/10 pt-8 pb-4 text-center">
-            <div class="flex justify-center space-x-8 mb-6">
-                <a href="tel:01140214678" class="text-gray-400 hover:text-neon transition-colors"><i class="fas fa-phone text-2xl"></i></a>
-                <a href="mailto:yousefmadin05@gmail.com" class="text-gray-400 hover:text-neon transition-colors"><i class="fas fa-envelope text-2xl"></i></a>
-                <a href="https://github.com/yousef99code" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-2xl"></i></a>
-            </div>
-            <p class="text-gray-500 font-mono text-sm">
-                Designed & Built for <span class="text-gray-300 font-semibold">Yousef Madin</span><br>
-                <span class="text-xs mt-2 inline-block text-gray-600">&copy; All Rights Reserved</span>
-            </p>
-        </footer>
     </section>
 
-    <!-- Typed.js for typing effect -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <!-- AOS for scroll animations -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
+    <!-- Standalone Contact Section -->
+    <section id="contact" class="py-24 border-t border-gray-800 bg-slate-950/80 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+                    05. تواصل معي <span class="text-brand-emerald font-code">(Get In Touch)</span>
+                </h2>
+                <p class="text-gray-400 text-lg">يسعدني التواصل معك لمناقشة الفرص والمشاريع الجديدة</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Phone -->
+                <a href="tel:01140214678" class="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:border-brand-emerald transition-all group">
+                    <div class="w-16 h-16 rounded-full bg-brand-emerald/10 border border-brand-emerald/30 flex items-center justify-center text-brand-emerald text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <span class="text-gray-400 text-xs font-code mb-1">الهاتف المحمول</span>
+                    <span class="text-white font-bold font-code dir-ltr">01140214678</span>
+                </a>
+
+                <!-- Gmail -->
+                <a href="mailto:yousefmadin05@gmail.com" class="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:border-brand-cyan transition-all group">
+                    <div class="w-16 h-16 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <span class="text-gray-400 text-xs font-code mb-1">البريد الإلكتروني</span>
+                    <span class="text-white font-bold font-code text-sm truncate max-w-full">yousefmadin05@gmail.com</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/yousef-madin" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:border-brand-blue transition-all group">
+                    <div class="w-16 h-16 rounded-full bg-brand-blue/10 border border-brand-blue/30 flex items-center justify-center text-brand-blue text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </div>
+                    <span class="text-gray-400 text-xs font-code mb-1">LinkedIn</span>
+                    <span class="text-white font-bold font-code">yousef-madin</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/yousef99code" target="_blank" class="glass-card p-6 rounded-2xl flex flex-col items-center text-center hover:border-brand-purple transition-all group">
+                    <div class="w-16 h-16 rounded-full bg-brand-purple/10 border border-brand-purple/30 flex items-center justify-center text-brand-purple text-2xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <span class="text-gray-400 text-xs font-code mb-1">GitHub</span>
+                    <span class="text-white font-bold font-code">yousef99code</span>
+                </a>
+
+            </div>
+
+            <div class="text-center mt-16 text-gray-500 text-sm font-code">
+                &copy; 2026 Yousef Khaled Madin. All Rights Reserved.
+            </div>
+        </div>
+    </section>
+
+    <!-- Typing Effect Script -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        const titles = [
+            "Data Scientist",
+            "Data Analyst",
+            "Machine Learning Practitioner"
+        ];
+        
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingText = document.getElementById("typing-text");
+
+        function typeEffect() {
+            const currentTitle = titles[titleIndex];
             
-            /* Initialize AOS Animation Library */
-            AOS.init({
-                once: true,
-                offset: 50,
-                duration: 800,
-                easing: 'ease-out-cubic',
-            });
+            if (isDeleting) {
+                typingText.textContent = currentTitle.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentTitle.substring(0, charIndex + 1);
+                charIndex++;
+            }
 
-            /* Initialize Typed.js typing effect - Data Science First */
-            var typed = new Typed('#typed-text', {
-                strings: [
-                    'Data Scientist.',
-                    'Data Analyst.', 
-                    'Python Developer.', 
-                    'Machine Learning Specialist.'
-                ],
-                typeSpeed: 50,
-                backSpeed: 30,
-                backDelay: 2000,
-                loop: true,
-                cursorChar: '_',
-            });
+            let typeSpeed = isDeleting ? 50 : 100;
 
-            /* Navbar scroll effect */
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('bg-darkBg/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
-                } else {
-                    navbar.classList.remove('bg-darkBg/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
-                }
-            });
+            if (!isDeleting && charIndex === currentTitle.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                titleIndex = (titleIndex + 1) % titles.length;
+                typeSpeed = 500;
+            }
 
-            /* Mobile menu toggle */
-            const btn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+            setTimeout(typeEffect, typeSpeed);
+        }
 
-            btn.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                // Change icon based on state
-                const icon = btn.querySelector('i');
-                if(menu.classList.contains('hidden')) {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                } else {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                }
-            });
-
-            // Close mobile menu when a link is clicked
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    menu.classList.add('hidden');
-                    const icon = btn.querySelector('i');
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                });
-            });
-
-            /* Smooth scrolling for anchor links */
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        // Account for fixed navbar height
-                        const navHeight = document.querySelector('nav').offsetHeight;
-                        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - navHeight;
-                        
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        });
+        document.addEventListener("DOMContentLoaded", typeEffect);
     </script>
 </body>
 </html>
