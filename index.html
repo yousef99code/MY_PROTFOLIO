@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousef Khaled Madin | Data Scientist Portfolio</title>
+    <title>Yousef Madian | Portfolio</title>
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter and Fira Code -->
+    <!-- Google Fonts: Inter for general text, Fira Code for a techy feel -->
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- AOS CSS for scroll animations -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -23,11 +23,11 @@
                         mono: ['Fira Code', 'monospace'],
                     },
                     colors: {
-                        primary: '#3b82f6',
-                        secondary: '#1e40af',
-                        darkBg: '#0f172a',
-                        darkCard: '#1e293b',
-                        neon: '#38bdf8',
+                        primary: '#3b82f6', // Blue-500
+                        secondary: '#1e40af', // Blue-800
+                        darkBg: '#0f172a', // Slate-900
+                        darkCard: '#1e293b', // Slate-800
+                        neon: '#38bdf8', // Sky-400 for glowing effects
                     },
                     animation: {
                         'float': 'float 6s ease-in-out infinite',
@@ -45,14 +45,19 @@
     </script>
     
     <style>
+        /* Custom CSS for extra effects not easily done with just Tailwind utilities */
         body {
             background-color: #0f172a;
             color: #f8fafc;
             overflow-x: hidden;
         }
+        
+        /* Neon text effect */
         .neon-text {
             text-shadow: 0 0 10px rgba(56, 189, 248, 0.7), 0 0 20px rgba(56, 189, 248, 0.5);
         }
+
+        /* Gradient text */
         .gradient-text {
             background: linear-gradient(to right, #38bdf8, #818cf8);
             -webkit-background-clip: text;
@@ -60,6 +65,8 @@
             background-clip: text;
             text-fill-color: transparent;
         }
+
+        /* Animated background mesh */
         .bg-mesh {
             position: fixed;
             top: 0;
@@ -73,6 +80,8 @@
                 radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.3) 0px, transparent 50%),
                 radial-gradient(at 0% 100%, rgba(15, 23, 42, 1) 0px, transparent 50%);
         }
+
+        /* Glassmorphism cards */
         .glass-card {
             background: rgba(30, 41, 59, 0.7);
             backdrop-filter: blur(10px);
@@ -80,11 +89,14 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
+
         .glass-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.2);
             border-color: rgba(56, 189, 248, 0.3);
         }
+
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -95,13 +107,34 @@
             background: #3b82f6;
             border-radius: 4px;
         }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #60a5fa;
+        }
+
+        /* Skill tag styling */
+        .skill-tag {
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .skill-tag:hover::before {
+            left: 100%;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-neon selection:text-darkBg">
 
     <div class="bg-mesh"></div>
 
-    <!-- Navigation Bar -->
     <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md bg-darkBg/80 border-b border-white/10" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -120,28 +153,52 @@
                         <a href="#contact" class="hover:text-neon transition-colors px-3 py-2 rounded-md text-sm font-medium">Contact</a>
                     </div>
                 </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card absolute w-full left-0 border-t-0 rounded-b-lg shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Home</a>
+                <a href="#about" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">About</a>
+                <a href="#skills" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Skills</a>
+                <a href="#projects" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Projects</a>
+                <a href="#education" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Education</a>
+                <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10 hover:text-neon">Contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Home Section -->
     <section id="home" class="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden">
+        <!-- Decorative glowing orbs -->
         <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[100px] animate-pulse-slow"></div>
         <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 2s;"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                
+                <!-- Text Content -->
                 <div class="flex-1 text-center md:text-left" data-aos="fade-right" data-aos-duration="1000">
                     <p class="font-mono text-neon mb-4 text-lg tracking-wider">Hello, World! I am</p>
                     <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                        Yousef Khaled Madin
+                        Yousef Khaled<br>
+                        <span class="gradient-text">Abdulraouf Madian</span>
                     </h1>
+                    
+                    <!-- Simulated Typed.js effect for structural integrity -->
                     <div class="text-xl md:text-2xl text-gray-400 mb-14 md:mb-16 font-mono h-8">
                         > I am a <span class="text-white border-r-2 border-white animate-pulse">Data Scientist</span>
                     </div>
+
                     <p class="text-gray-400 mt-8 mb-10 max-w-lg mx-auto md:mx-0 leading-relaxed text-lg">
                         Passionate about Data Science, machine learning, and building interactive solutions. Seeking challenging environments to create impactful results.
                     </p>
+
                     <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
                         <a href="#contact" class="px-8 py-3 bg-neon text-darkBg font-semibold rounded-full hover:bg-white transition-colors duration-300 w-full sm:w-auto text-center transform hover:scale-105 shadow-[0_0_15px_rgba(56,189,248,0.5)]">
                             Get In Touch
@@ -152,21 +209,41 @@
                     </div>
                 </div>
 
+                <!-- Abstract Visual/Avatar -->
                 <div class="flex-1 flex justify-center relative" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
                     <div class="relative w-64 h-64 md:w-96 md:h-96 animate-float">
+                        <!-- Abstract shapes representing data/code -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="absolute w-full h-full text-primary/30 rotate-45">
+                            <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.3,-46.3C90.8,-33.5,96.8,-18,95.3,-2.9C93.8,12.2,84.7,26.9,74.3,39.6C63.9,52.3,52.2,63.1,38.6,70.7C25,78.3,9.5,82.8,-5.5,84.9C-20.5,87,-36.1,86.7,-49.8,79.5C-63.5,72.3,-75.3,58.2,-83.4,42.4C-91.5,26.6,-95.9,9.1,-93.6,-7.4C-91.3,-23.9,-82.3,-39.4,-70.7,-51.7C-59.1,-64,-44.9,-73.1,-30.7,-79.9C-16.5,-86.7,-2.3,-91.2,12.3,-89.9C26.9,-88.6,41.5,-81.5,44.7,-76.4Z" transform="translate(100 100)" />
+                        </svg>
                         <div class="absolute inset-0 flex items-center justify-center">
                             <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-2 border-neon/50 flex items-center justify-center bg-darkCard overflow-hidden relative group shadow-[0_0_30px_rgba(56,189,248,0.2)]">
                                 <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-neon/20 group-hover:opacity-100 opacity-50 transition-opacity duration-500"></div>
                                 <i class="fas fa-network-wired text-7xl md:text-9xl text-gray-300 group-hover:text-neon transition-colors duration-500 z-10"></i>
                             </div>
                         </div>
+                        
+                        <!-- Floating tech icons -->
+                        <div class="absolute top-10 right-10 bg-darkCard p-3 rounded-xl border border-gray-700 shadow-lg animate-bounce" style="animation-duration: 3s;">
+                            <i class="fab fa-python text-3xl text-yellow-400"></i>
+                        </div>
+                        <div class="absolute bottom-10 left-10 bg-darkCard p-3 rounded-xl border border-gray-700 shadow-lg animate-bounce" style="animation-duration: 4s; animation-delay: 1s;">
+                            <i class="fas fa-database text-3xl text-blue-400"></i>
+                        </div>
                     </div>
                 </div>
+
             </div>
+        </div>
+        
+        <!-- Scroll down indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-400 hover:text-neon transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
         </div>
     </section>
 
-    <!-- About Section -->
     <section id="about" class="py-20 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16" data-aos="fade-up">
@@ -178,16 +255,18 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div class="glass-card p-8 rounded-2xl relative overflow-hidden group" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-all duration-500"></div>
                     <h3 class="text-2xl font-bold mb-4 flex items-center text-white">
                         <i class="fas fa-bullseye text-neon mr-3"></i> Professional Summary
                     </h3>
                     <p class="text-gray-300 leading-relaxed text-lg">
-                        Detail-oriented Data Scientist, Data Analyst, and Machine Learning Practitioner with a strong foundation in Pure Mathematics and Computer Science from Menoufia University. Proficient in executing end-to-end data science pipelines, predictive modeling, Exploratory Data Analysis (EDA), and interactive visualization using Python, Machine Learning frameworks, Power BI, and Excel.
+                        Detail-oriented Data Scientist, Data Analyst, and Machine Learning Practitioner with a strong foundation in Pure Mathematics and Computer Science. Proficient in executing end-to-end data science pipelines, predictive modeling, Exploratory Data Analysis (EDA), and interactive visualization using Python, Machine Learning frameworks, Power BI, and Excel. Skilled in handling complex healthcare datasets, statistical modeling, and implementing clean code principles.
                     </p>
                 </div>
 
+                <!-- Profile Quick Facts -->
                 <div class="space-y-6" data-aos="fade-left">
-                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700">
+                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700 hover:border-neon/50 transition-colors">
                         <div class="w-12 h-12 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-xl shrink-0">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
@@ -197,12 +276,30 @@
                             <p class="text-sm text-gray-400">Menoufia University</p>
                         </div>
                     </div>
+                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700 hover:border-neon/50 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-xl shrink-0">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-mono text-gray-400">Specialization</h4>
+                            <p class="text-white font-bold text-lg">Data Science & Machine Learning</p>
+                            <p class="text-sm text-gray-400">Route Academy & NTI</p>
+                        </div>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl flex items-center space-x-4 border border-gray-700 hover:border-neon/50 transition-colors">
+                        <div class="w-12 h-12 rounded-full bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-xl shrink-0">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-mono text-gray-400">Location</h4>
+                            <p class="text-white font-bold text-lg">Menoufia, Egypt</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Tech Arsenal Section (Skills) - Uniform Cards -->
     <section id="skills" class="py-24 bg-darkCard/40 border-y border-white/10 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center mb-16" data-aos="fade-up">
@@ -213,9 +310,10 @@
                 <p class="text-gray-300 mt-4 text-lg max-w-2xl mx-auto">Comprehensive suite of programming languages, data science frameworks, and analytical tools.</p>
             </div>
 
+            <!-- Spacious Responsive Skill Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Skill 1 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
+                
+                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="100">
                     <div class="w-14 h-14 rounded-2xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-yellow-400 group-hover:text-darkBg transition-all duration-300">
                         <i class="fab fa-python text-yellow-400 group-hover:text-darkBg"></i>
                     </div>
@@ -224,88 +322,12 @@
                         <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Python Basics</h3>
                     </div>
                 </div>
-                <!-- Skill 2 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
+
+                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon hover:shadow-[0_0_25px_rgba(56,189,248,0.3)] group" data-aos="fade-up" data-aos-delay="150">
                     <div class="w-14 h-14 rounded-2xl bg-blue-400/10 border border-blue-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-blue-400 group-hover:text-darkBg transition-all duration-300">
                         <i class="fas fa-cubes text-blue-400 group-hover:text-darkBg"></i>
                     </div>
                     <div>
                         <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Architecture</span>
                         <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">OOP</h3>
-                    </div>
-                </div>
-                <!-- Skill 3 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-cyan-400 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-code text-cyan-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Data Structures</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Data Structures</h3>
-                    </div>
-                </div>
-                <!-- Skill 4 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-blue-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-table text-blue-500 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Analysis</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Pandas & NumPy</h3>
-                    </div>
-                </div>
-                <!-- Skill 5 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-indigo-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-chart-bar text-indigo-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Visualization</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Matplotlib & Seaborn</h3>
-                    </div>
-                </div>
-                <!-- Skill 6 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-emerald-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-brain text-emerald-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">AI & ML</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Machine Learning</h3>
-                    </div>
-                </div>
-                <!-- Skill 7 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-purple-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-chart-line text-purple-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">BI Tool</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Power BI</h3>
-                    </div>
-                </div>
-                <!-- Skill 8 -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col items-start justify-between hover:scale-105 transition-all duration-300 border border-gray-700/60 hover:border-neon group" data-aos="fade-up">
-                    <div class="w-14 h-14 rounded-2xl bg-orange-500/10 border border-orange-500/30 flex items-center justify-center text-3xl mb-6 group-hover:bg-orange-500 group-hover:text-darkBg transition-all duration-300">
-                        <i class="fas fa-file-excel text-orange-400 group-hover:text-darkBg"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-mono text-neon tracking-wider uppercase mb-1 block">Spreadsheets</span>
-                        <h3 class="text-xl font-bold text-white group-hover:text-neon transition-colors">Excel</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-bold inline-block relative pb-3">
-                    <span class="text-neon font-mono text-2xl mr-2">03.</span> Featured Projects
-                    <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neon to-transparent"></div>
-                </h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="glass-card p-8 rounded-2xl border border-gr
+                    </d
